@@ -1,0 +1,11 @@
+<h1>Login</h1>
+
+<div class="container">
+    <div *ngIf="inValidLogin && loginForm.touched"  class="alert alert-warning">{{errorMessage}}</div>
+    <form (ngSubmit)="handleJWTAuthLogin()" #loginForm="ngForm">
+        Username : <input type = "text" name = "username" [(ngModel)]="username"/>
+        Password : <input type = "password" name = "password" [(ngModel)]="password"/> 
+        <button type="submit" class="btn btn-success">Login</button>
+    </form>
+</div>
+

@@ -1,0 +1,27 @@
+<h1>Todo</h1>
+
+<div class="container">
+
+  <div *ngIf="description.invalid && description.touched" class="alert alert-warning">
+    Enter valid description (min 5 characters)
+  </div>
+
+  <div *ngIf="targetDate.invalid && targetDate.touched" class="alert alert-warning">
+    Enter valid date
+  </div>
+
+
+    <form (ngSubmit)="!todoForm.invalid && saveTodo()" #todoForm="ngForm">
+        <fieldset class="form-group">
+            <label>Description</label>
+            <input type="text" #description = "ngModel" [(ngModel)] = "todo!.description" class="form-control" name ="Description" required = "required" minlength="5"/>
+        </fieldset> 
+
+        <fieldset class="form-group">
+            <label>Target Date</label>
+            <input type="date" #targetDate = "ngModel" [ngModel] = "todo!.targetDate | date:'yyyy-MM-dd'" (ngModelChange)="todo!.targetDate = $event" class="form-control" name ="targetDate" required = "required"/>
+        </fieldset> 
+
+        <button type = "submit" class="btn btn-success mt-2" >Save</button>
+    </form>
+</div>
